@@ -16,19 +16,25 @@ npm run dev
 
 ## API Endpoints
 
+### Health Check
+
+| Method | Endpoint | Description                      |
+| ------ | -------- | -------------------------------- |
+| `GET`  | `/`      | Check whether the API is running |
+
 ### Files
 
-| Method   | Endpoint            | Description                                | Request body / query                                 |
-| -------- | ------------------- | ------------------------------------------ | ---------------------------------------------------- |
-| `POST`   | `/files`            | إنشاء ملف جديد                             | JSON: `{"filename":"example.txt","content":"Hello"}` |
-| `GET`    | `/files/:filename`  | قراءة محتوى ملف                            | استبدل `:filename` باسم الملف                        |
-| `DELETE` | `/files/:filename`  | حذف ملف                                    | استبدل `:filename` باسم الملف                        |
-| `GET`    | `/files?name=:name` | البحث عن ملفات يحتوي اسمها على النص المحدد | Query parameter: `name`                              |
+| Method   | Endpoint            | Description              | Parameters                                                |
+| -------- | ------------------- | ------------------------ | --------------------------------------------------------- |
+| `POST`   | `/files`            | Create a file            | JSON body: `{"filename":"example.txt","content":"Hello"}` |
+| `GET`    | `/files/:filename`  | Read a file's content    | `filename` path parameter                                 |
+| `DELETE` | `/files/:filename`  | Delete a file            | `filename` path parameter                                 |
+| `GET`    | `/files?name=:name` | Search for files by name | `name` query parameter                                    |
 
 ### Folders
 
-| Method   | Endpoint               | Description        | Request body                     |
-| -------- | ---------------------- | ------------------ | -------------------------------- |
-| `POST`   | `/folders`             | إنشاء مجلد جديد    | JSON: `{"foldername":"example"}` |
-| `GET`    | `/folders/:foldername` | عرض محتويات مجلد   | استبدل `:foldername` باسم المجلد |
-| `DELETE` | `/folders/:foldername` | حذف مجلد ومحتوياته | استبدل `:foldername` باسم المجلد |
+| Method   | Endpoint               | Description                      | Parameters                            |
+| -------- | ---------------------- | -------------------------------- | ------------------------------------- |
+| `POST`   | `/folders`             | Create a folder                  | JSON body: `{"foldername":"example"}` |
+| `GET`    | `/folders/:foldername` | List a folder's contents         | `foldername` path parameter           |
+| `DELETE` | `/folders/:foldername` | Delete a folder and its contents | `foldername` path parameter           |
